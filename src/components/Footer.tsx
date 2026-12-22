@@ -21,11 +21,12 @@ import "../css/footer.css";
 const Footer: React.FC = () => {
   return (
     <footer className="footer">
+      {/* The name goes without its accent: the Mario font has no accented letters */}
       {/* data-nosnippet keeps Google from quoting the footer under the page title:
           the home pages have little text, and Google picked the copyright line */}
       <div className="footer-copyrights" data-nosnippet>
         <p>
-          &copy; {new Date().getFullYear()} Florian Chapoullié-Pino. All rights
+          &copy; {new Date().getFullYear()} Florian Chapoullie-Pino. All rights
           reserved.
         </p>
       </div>
@@ -54,7 +55,7 @@ const Footer: React.FC = () => {
       </div>
       <div className="footer-credits" data-nosnippet>
         <p>
-          Designed by <b>Florian Chapoullié-Pino</b>
+          Designed by <b>Florian Chapoullie-Pino</b>
         </p>
       </div>
     </footer>

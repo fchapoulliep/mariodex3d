@@ -5,22 +5,6 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 import MarioDex from "./components/MarioDex";
 
-const removeAccents = (str : string) => {
-  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-};
-
-const RemoveAccentsGlobal = () => {
-  useEffect(() => {
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
-    let node;
-    while (node = walker.nextNode()) {
-      node.nodeValue = removeAccents(node.nodeValue || '');
-    }
-  }, []);
-
-  return null; // Ce composant ne retourne rien
-};
-
 /** Offline, or a new deploy replaced the file since the site was opened: a full load fixes both. */
 const LoadFailed = () => (
   <div>
@@ -43,7 +27,6 @@ function App() {
     // Real paths (/mariodex3d/12) rather than a hash: GitHub Pages serves one
     // HTML file per character, written at build time (see vite.config.ts).
     <Router basename={import.meta.env.BASE_URL}>
-      <RemoveAccentsGlobal />
       <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<MarioDex />} />
