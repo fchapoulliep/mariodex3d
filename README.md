@@ -68,6 +68,7 @@ public/
 src/
   components/                  dex page, cards, character page and 3D viewer
   css/                         stylesheets
+  lib/modelCache.ts            which models stay in memory
   data/mariocharacters.json    character list (id, name, kingdoms, description)
   assets/                      logo, font, card art, arrows
 ```
@@ -75,6 +76,8 @@ src/
 ## Notes
 
 - A character's `name` in `src/data/mariocharacters.json` is also the file name of its model and sprite. Adding a character means adding the JSON entry, `public/models/<Name>/<Name>.glb` and `public/sprites/<Name>.webp`.
-- The models are glTF binary files exported from Blender, loaded with Drei's `useGLTF`. They ship with the repository (about 225 MB), so the first clone takes a while.
+- The models are glTF binary files exported from Blender, loaded with Drei's `useGLTF`. They ship with the repository (about 260 MB), so the first clone takes a while.
+- three.js is most of the code, so it comes in a file of its own that the home page fetches once it is on screen (`lazy` in `src/App.tsx`). The viewer keeps the last five models in memory (`src/lib/modelCache.ts`): an older one loads again.
+- A model that cannot load leaves a message on its page (`src/components/ModelErrorBoundary.tsx`), and the rest of the site keeps working.
 - Characters live at real paths (`/mariodex3d/12`). GitHub Pages has no fallback for a single-page app, so the build (a small plugin in `vite.config.ts`) writes one HTML file per character, with its own title, description, share image and canonical URL, plus a `404.html` that loads the app on any other path and a `sitemap.xml` generated from the character data. Old `#/12` links are redirected.
 - Fan project, not affiliated with or endorsed by Nintendo. Characters and related assets belong to their respective owners.
