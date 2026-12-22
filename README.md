@@ -11,7 +11,7 @@ Live: https://fchapoulliep.github.io/mariodex3d/
 - Filter by kingdom (15 kingdoms, such as Mushroom Kingdom, Metro Kingdom and Bowser's Kingdom)
 - Tilt cards with a glare effect, styled after the character's kingdom, with kingdom badges
 - A page per character with its name, description, badges and a background matching its kingdom
-- Interactive 3D viewer: drag to orbit, scroll to zoom, auto-rotation, camera fitted to the model, idle animation played when the model has one
+- Interactive 3D viewer: drag to orbit, scroll to zoom, auto-rotation (off when the system asks for reduced motion), camera fitted to the model, idle animation played when the model has one
 - Previous and next arrows to step through the characters
 - A guide on the first visit: the page darkens around the centred card, then around the model on the first character page, and a dialogue box says to click the card, then to drag and zoom (remembered by the browser, once per dex)
 - Star loading animation and a navigation bar with a live clock on the character page

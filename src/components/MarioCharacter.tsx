@@ -196,7 +196,7 @@ const MarioModel: React.FC<MarioModelProps> = ({
           dampingFactor={0.25}
           enableRotate
           target={[0, 0, 0]}
-          autoRotate
+          autoRotate={!window.matchMedia("(prefers-reduced-motion: reduce)").matches}
           minDistance={minZoomDistance}
         />
       </Bounds>
