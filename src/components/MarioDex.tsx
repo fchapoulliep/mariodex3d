@@ -157,6 +157,11 @@ const MarioDex: React.FC = () => {
             </SwiperSlide>
           ))}
         </Swiper>
+        {marioCharacterToShow.length === 0 && (
+          <p className="dex-empty" role="status">
+            No character matches this search.
+          </p>
+        )}
       </div>
       <Footer />
       <Onboarding
