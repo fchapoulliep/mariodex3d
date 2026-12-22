@@ -12,6 +12,7 @@ import {
   useGLTF,
 } from "@react-three/drei";
 import marioList from "../data/mariocharacters.json";
+import { keepModel, releaseFromGpu } from "../lib/modelCache";
 import Loader from "./Loader";
 import ModelErrorBoundary from "./ModelErrorBoundary";
 import Onboarding from "./Onboarding";
@@ -119,6 +120,8 @@ const MarioModel: React.FC<MarioModelProps> = ({
     };
   }, [animations, mixer, scene]);
 
+  useEffect(() => () => releaseFromGpu(scene), [scene]);
+
   useFrame(({ camera }, delta) => {
     mixer.update(delta);
     // A few frames let the framing settle (centering, scale, camera fit): only
@@ -202,7 +205,7 @@ const MarioModel: React.FC<MarioModelProps> = ({
 };
 
 /**
- * Models drawn during this visit. drei keeps them in memory: they show up in
+ * Models already drawn and still in memory (see modelCache.ts): they show up in
  * place at once, without coming forward again.
  */
 const seenModels = new Set<string>();
@@ -243,6 +246,11 @@ const MarioCharacter: React.FC<MarioProps> = ({ marioId }) => {
   const modelFailed = failedPath === modelPath && !modelDrawn;
   // Decided once per model, before the effect below marks it as seen
   const comesForward = useMemo(() => !seenModels.has(modelPath), [modelPath]);
+
+  useEffect(() => {
+    const evicted = keepModel(modelPath);
+    if (evicted) seenModels.delete(evicted);
+  }, [modelPath]);
 
   useEffect(() => {
     if (modelDrawn || modelFailed) return;
