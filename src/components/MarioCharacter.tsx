@@ -13,6 +13,7 @@ import {
 } from "@react-three/drei";
 import marioList from "../data/mariocharacters.json";
 import Loader from "./Loader";
+import ModelErrorBoundary from "./ModelErrorBoundary";
 import Onboarding from "./Onboarding";
 import * as THREE from "three";
 import "../css/mariocharacter.css";
@@ -237,15 +238,17 @@ const MarioCharacter: React.FC<MarioProps> = ({ marioId }) => {
   >("hidden");
   const [drawnPath, setDrawnPath] = React.useState<string | null>(null);
   const [descriptionOpen, setDescriptionOpen] = React.useState(false);
+  const [failedPath, setFailedPath] = React.useState<string | null>(null);
   const modelDrawn = drawnPath === modelPath;
+  const modelFailed = failedPath === modelPath && !modelDrawn;
   // Decided once per model, before the effect below marks it as seen
   const comesForward = useMemo(() => !seenModels.has(modelPath), [modelPath]);
 
   useEffect(() => {
-    if (modelDrawn) return;
+    if (modelDrawn || modelFailed) return;
     const timer = setTimeout(() => setLoaderPhase("visible"), LOADER_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [modelDrawn, modelPath]);
+  }, [modelDrawn, modelFailed, modelPath]);
 
   useEffect(() => {
     if (!modelDrawn) return;
@@ -321,11 +324,16 @@ const MarioCharacter: React.FC<MarioProps> = ({ marioId }) => {
           }
         />
       ))}
-      {loaderPhase !== "hidden" && (
+      {loaderPhase !== "hidden" && !modelFailed && (
         <Loader
           closing={loaderPhase === "closing"}
           onClosed={() => setLoaderPhase("hidden")}
         />
+      )}
+      {modelFailed && (
+        <p className="model-failed" role="alert">
+          The 3D model of {mariocharacter.name} could not be loaded. Reload the page to try again.
+        </p>
       )}
       {/* On phones the description folds into a bar with the name, opened on demand;
           on wider screens it is always open and the toggle is hidden */}
@@ -356,25 +364,34 @@ const MarioCharacter: React.FC<MarioProps> = ({ marioId }) => {
         ))}
       </div>
 
-      <Canvas style={{
-          background: "transparent",
-          // Hidden until the model is in place, then faded in
-          opacity: modelDrawn ? 1 : 0,
-          transition: "opacity 150ms",
-        }} shadows key={modelPath}>
-        <ambientLight intensity={1} />
-        <directionalLight position={[-5, 5, 5]} intensity={2} castShadow />
-        <directionalLight position={[5, 5, -5]} intensity={2} castShadow />
-        {/* A model still loading suspends the scene only: without this boundary,
-            the page itself would wait, and the previous page would stay on screen */}
-        <Suspense fallback={null}>
-          <MarioModel
-            modelPath={modelPath}
-            comesForward={comesForward}
-            onReady={() => setDrawnPath(modelPath)}
-          />
-        </Suspense>
-      </Canvas>
+      <ModelErrorBoundary
+        key={modelPath}
+        onError={() => {
+          setFailedPath(modelPath);
+          // Forget the failure, so that coming back to this page tries again
+          useGLTF.clear(modelPath);
+        }}
+      >
+        <Canvas style={{
+            background: "transparent",
+            // Hidden until the model is in place, then faded in
+            opacity: modelDrawn ? 1 : 0,
+            transition: "opacity 150ms",
+          }} shadows>
+          <ambientLight intensity={1} />
+          <directionalLight position={[-5, 5, 5]} intensity={2} castShadow />
+          <directionalLight position={[5, 5, -5]} intensity={2} castShadow />
+          {/* A model still loading suspends the scene only: without this boundary,
+              the page itself would wait, and the previous page would stay on screen */}
+          <Suspense fallback={null}>
+            <MarioModel
+              modelPath={modelPath}
+              comesForward={comesForward}
+              onReady={() => setDrawnPath(modelPath)}
+            />
+          </Suspense>
+        </Canvas>
+      </ModelErrorBoundary>
       <Onboarding
         step="model"
         ready={modelDrawn}
