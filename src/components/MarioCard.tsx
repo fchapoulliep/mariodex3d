@@ -77,10 +77,11 @@ const MarioCard: React.FC<MarioCardProps> = (mariocharacter) => {
           <p>{mariocharacter.name}</p>
           <img
             className="mario-character-image"
-            src={`${import.meta.env.BASE_URL}/sprites/${
+            src={`${import.meta.env.BASE_URL}sprites/${
               mariocharacter.name
             }.webp`}
             alt={mariocharacter.name}
+            loading="lazy"
           />
         </Link>
       </div>

@@ -137,7 +137,7 @@ const MarioDex: React.FC = () => {
           keyboard
           cssMode
         >
-          {marioCharacterToShow.map((marioCharacter, index) => (
+          {marioCharacterToShow.map((marioCharacter) => (
             <SwiperSlide
               style={{
                 width: "300px",
@@ -147,10 +147,9 @@ const MarioDex: React.FC = () => {
                 justifyContent: "center",
                 alignItems: "center",
               }}
-              key={index}
+              key={marioCharacter.id}
             >
               <MarioCard
-                key={index}
                 name={marioCharacter.name}
                 id={marioCharacter.id}
                 city={marioCharacter.city}
