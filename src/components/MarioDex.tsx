@@ -108,9 +108,10 @@ const MarioDex: React.FC = () => {
             name="mariocharacter-name"
             type="text"
             placeholder="Search Character"
+            aria-label="Search Character"
             onInput={handleInput}
           />
-          <select name="mariocharacter-type" onChange={handleTypeChange}>
+          <select name="mariocharacter-type" aria-label="Kingdom" onChange={handleTypeChange}>
             <option value="">All Kingdoms</option>
             {Array.from(
               new Set(

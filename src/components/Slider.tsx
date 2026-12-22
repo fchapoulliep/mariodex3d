@@ -1,7 +1,7 @@
 /**
  * Importing React and the slider CSS.
  */
-import React, { useEffect } from "react";
+import React from "react";
 import { useParams, Link } from "react-router-dom";
 import "../css/slider.css";
 
@@ -21,15 +21,7 @@ interface SliderProps {
  */
 const Slider: React.FC<SliderProps> = ({ direction }) => {
   const { marioId } = useParams<{ marioId: string }>();
-  const [newId, setNewId] = React.useState(marioId);
-
-  useEffect(() => {
-    if (direction === "left") {
-      setNewId(`${parseInt(marioId || "0") - 1}`);
-    } else {
-      setNewId(`${parseInt(marioId || "0") + 1}`);
-    }
-  }, [marioId]);
+  const newId = parseInt(marioId || "0") + (direction === "left" ? -1 : 1);
 
   return (
     <div
@@ -39,6 +31,7 @@ const Slider: React.FC<SliderProps> = ({ direction }) => {
     >
       <Link
         to={`/${newId}`}
+        aria-label={direction === "left" ? "Previous character" : "Next character"}
         style={{
           width: "100%",
           height: "100%",
@@ -48,9 +41,9 @@ const Slider: React.FC<SliderProps> = ({ direction }) => {
         }}
       >
         {direction === "left" ? (
-          <img className={direction} src={leftArrow} alt="Left arrow" />
+          <img className={direction} src={leftArrow} alt="" />
         ) : (
-          <img className={direction} src={rightArrow} alt="Left arrow" />
+          <img className={direction} src={rightArrow} alt="" />
         )}
       </Link>
     </div>
